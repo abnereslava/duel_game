@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUELO DO CONHECIMENTO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Tela de Configurações -->
+    <div id="config-screen" class="screen active">
+        <div class="config-container">
+            <h1>DUELO DO CONHECIMENTO</h1>
+            
+            <!-- Seção de Jogadores -->
+            <div class="config-section">
+                <h2>JOGADORES</h2>
+                <div id="players-list"></div>
+                <button id="add-player" class="retro-btn">ADICIONAR JOGADOR</button>
+            </div>
+            
+            <!-- Seção de Perguntas -->
+            <div class="config-section">
+                <h2>PERGUNTAS</h2>
+                <div class="questions-container">
+                    <div id="questions-list"></div>
+                    <div class="question-input">
+                        <textarea id="multiple-questions" placeholder="Digite as perguntas, uma por linha...&#10;&#10;Exemplo:&#10;Qual é a capital do Brasil?&#10;Quem descobriu o Brasil?&#10;Em que ano foi proclamada a República?"></textarea>
+                        <button id="add-questions" class="retro-btn">ADICIONAR PERGUNTAS</button>
+                    </div>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="shuffle-questions" checked>
+                        <span class="checkmark"></span>
+                        PERGUNTAS ALEATÓRIAS
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Seção de Tempo -->
+            <div class="config-section">
+                <h2>TEMPO</h2>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="enable-time">
+                    <span class="checkmark"></span>
+                    ATIVAR TEMPO
+                </label>
+                <div id="time-options" class="time-options hidden">
+                    <label>Tempo por pergunta (segundos):</label>
+                    <input type="number" id="question-time" value="30" min="5" max="120">
+                </div>
+            </div>
+            
+            <!-- Seção de Modo de Jogo -->
+            <div class="config-section">
+                <h2>MODO DE JOGO</h2>
+                <div class="game-mode">
+                    <!-- <label class="radio-container">
+                        <input type="radio" name="game-mode" value="points" checked>
+                        <span class="radiomark"></span>
+                        POR PONTOS
+                    </label> -->
+                    <label class="radio-container">
+                        <input type="radio" name="game-mode" value="elimination" checked>
+                        <span class="radiomark"></span>
+                        POR ELIMINAÇÃO
+                    </label>
+                </div>
+                
+                <div id="points-options" class="mode-options hidden">
+                    <label>Pontos para vencer:</label>
+                    <input type="number" id="win-points" value="10" min="1" max="50">
+                </div>
+                
+                <div id="elimination-options" class="mode-options">
+                    <label>Vidas por jogador:</label>
+                    <input type="number" id="player-lives" value="3" min="1" max="10">
+                </div>
+            </div>
+            
+            <button id="start-game" class="retro-btn start-btn">INICIAR JOGO</button>
+        </div>
+    </div>
+    
+    <!-- Tela de Preparação da Rodada -->
+    <div id="round-screen" class="screen">
+        <div class="round-container">
+            <h2 id="round-info">PERGUNTA 1</h2>
+            <div class="vs-container">
+                <div class="player-vs" id="player1-vs">
+                    <img class="player-avatar-vs" id="player1-avatar-vs" src="">
+                    <span class="player-name-vs" id="player1-name-vs"></span>
+                </div>
+                <div class="vs-text">VS</div>
+                <div class="player-vs" id="player2-vs">
+                    <img class="player-avatar-vs" id="player2-avatar-vs" src="">
+                    <span class="player-name-vs" id="player2-name-vs"></span>
+                </div>
+            </div>
+            <button id="ready-btn" class="retro-btn">PRONTO</button>
+        </div>
+    </div>
+    
+    <!-- Tela do Jogo -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="question-number" id="question-number">PERGUNTA 1</div>
+            <div class="timer-container">
+                <div class="timer" id="timer">--</div>
+                <button id="pause-btn" class="retro-btn small">PAUSAR</button>
+            </div>
+        </div>
+        
+        <div class="question-container">
+            <div class="question-box">
+                <p id="current-question">Pergunta aparecerá aqui...</p>
+            </div>
+        </div>
+
+        <div id="elimination-banner" class="elimination-banner hidden">Jogador X foi eliminado!</div>
+        
+        <div class="game-content">
+            <div class="ranking-container">
+                <h3>RANKING</h3>
+                <div id="ranking-list"></div>
+            </div>
+            
+            <div class="players-container">
+                <div class="player-side left">
+                    <div class="player-lives" id="player1-lives"></div>
+                    <img class="player-avatar" id="player1-avatar" src="">
+                </div>
+                
+                <div class="player-side right">
+                    <div class="player-lives" id="player2-lives"></div>
+                    <img class="player-avatar" id="player2-avatar" src="">
+                </div>
+                
+                <img id="hit-effect" class="hit-effect hidden" src="artes/golpe.png" alt="Golpe">
+            </div>
+            
+            <div class="game-controls">
+                <button id="correct-btn" class="retro-btn">ACERTO</button>
+                <button id="skip-btn" class="retro-btn">PULAR</button>
+                <button id="end-btn" class="retro-btn">FIM</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tela de Resultado -->
+    <div id="result-screen" class="screen">
+        <div class="result-container">
+            <h1>JOGO FINALIZADO!</h1>
+            <div class="winner-container">
+                <img id="winner-avatar" class="winner-avatar" src="">
+                <h2 id="winner-name">Vencedor</h2>
+            </div>
+            <div class="final-ranking">
+                <h3>RANKING FINAL</h3>
+                <div id="final-ranking-list"></div>
+            </div>
+            <button id="new-game-btn" class="retro-btn">NOVO JOGO</button>
+        </div>
+    </div>
+    
+    <!-- Modal de Seleção de Avatar -->
+    <div id="avatar-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Escolha um Avatar</h3>
+            <div class="avatars-grid" id="avatars-grid"></div>
+            <button id="cancel-avatar" class="retro-btn">CANCELAR</button>
+        </div>
+    </div>
+    
+    <!-- Modal de Seleção de Jogador Correto -->
+    <div id="correct-player-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Quem acertou?</h3>
+            <div id="correct-player-options"></div>
+            <button id="cancel-correct" class="retro-btn">CANCELAR</button>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Fim de Jogo -->
+    <div id="confirm-end-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Tem certeza que você quer finalizar o jogo?</h3>
+            <div class="confirm-buttons">
+                <button id="confirm-end-btn" class="retro-btn">FINALIZAR</button>
+                <button id="cancel-end-btn" class="retro-btn">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Animação de Início de Duelo -->
+    <div id="duel-intro" class="hidden">
+        <div id="duel-word"></div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
